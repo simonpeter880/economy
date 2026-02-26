@@ -1,0 +1,187 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@layer utilities {
+  /* Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  input:focus ~ label,
+  input:not(:placeholder-shown) ~ label {
+    @apply -translate-y-2 text-xsmall-regular;
+  }
+
+  input:focus ~ label {
+    @apply left-0;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  select:-webkit-autofill,
+  select:-webkit-autofill:hover,
+  select:-webkit-autofill:focus {
+    border: 1px solid #212121;
+    -webkit-text-fill-color: #212121;
+    -webkit-box-shadow: 0 0 0px 1000px #fff inset;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-results-button,
+  input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+  }
+}
+
+@layer components {
+  .content-container {
+    @apply max-w-[1440px] w-full mx-auto px-6;
+  }
+
+  .contrast-btn {
+    @apply px-4 py-2 border border-black rounded-full hover:bg-black hover:text-white transition-colors duration-200 ease-in;
+  }
+
+  .text-xsmall-regular {
+    @apply text-[10px] leading-4 font-normal;
+  }
+
+  .text-small-regular {
+    @apply text-xs leading-5 font-normal;
+  }
+
+  .text-small-semi {
+    @apply text-xs leading-5 font-semibold;
+  }
+
+  .text-base-regular {
+    @apply text-sm leading-6 font-normal;
+  }
+
+  .text-base-semi {
+    @apply text-sm leading-6 font-semibold;
+  }
+
+  .text-large-regular {
+    @apply text-base leading-6 font-normal;
+  }
+
+  .text-large-semi {
+    @apply text-base leading-6 font-semibold;
+  }
+
+  .text-xl-regular {
+    @apply text-2xl leading-[36px] font-normal;
+  }
+
+  .text-xl-semi {
+    @apply text-2xl leading-[36px] font-semibold;
+  }
+
+  .text-2xl-regular {
+    @apply text-[30px] leading-[48px] font-normal;
+  }
+
+  .text-2xl-semi {
+    @apply text-[30px] leading-[48px] font-semibold;
+  }
+
+  .text-3xl-regular {
+    @apply text-[32px] leading-[44px] font-normal;
+  }
+
+  .text-3xl-semi {
+    @apply text-[32px] leading-[44px] font-semibold;
+  }
+
+  /* Electro Mart Custom Components */
+  .em-card {
+    @apply bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200 overflow-hidden;
+  }
+
+  .em-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  .em-badge-sale {
+    @apply em-badge bg-em-red text-white;
+  }
+
+  .em-badge-new {
+    @apply em-badge bg-em-green text-white;
+  }
+
+  .em-badge-hot {
+    @apply em-badge bg-em-yellow text-em-text;
+  }
+
+  .em-btn-primary {
+    @apply bg-em-yellow hover:bg-em-yellow-dark text-em-text font-semibold 
+           py-2.5 px-6 rounded-full transition-colors duration-200 
+           active:scale-95 transform;
+  }
+
+  .em-btn-secondary {
+    @apply bg-em-blue hover:bg-em-blue-light text-white font-semibold 
+           py-2.5 px-6 rounded-full transition-colors duration-200;
+  }
+
+  .em-section-title {
+    @apply text-xl font-bold text-em-text flex items-center gap-2;
+  }
+
+  .em-price {
+    @apply text-em-blue font-bold;
+  }
+
+  .em-price-old {
+    @apply text-em-text-muted line-through text-sm;
+  }
+
+  .em-price-sale {
+    @apply text-em-red font-bold;
+  }
+
+  .em-gradient-header {
+    @apply bg-gradient-to-r from-em-blue to-em-blue-light;
+  }
+
+  .em-countdown {
+    @apply inline-flex items-center gap-1 bg-em-red text-white 
+           text-xs font-mono px-2 py-1 rounded;
+  }
+
+  .em-rating {
+    @apply flex items-center gap-0.5;
+  }
+
+  .em-star {
+    @apply text-em-yellow;
+  }
+
+  .em-star-empty {
+    @apply text-gray-300;
+  }
+
+  .em-category-card {
+    @apply flex flex-col items-center justify-center p-3 rounded-xl 
+           bg-white shadow-sm hover:shadow-md transition-all duration-200 
+           cursor-pointer hover:-translate-y-1;
+  }
+}
